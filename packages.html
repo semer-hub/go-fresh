@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Packages</title>
+
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* GENERAL STYLING */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+overflow-x:hidden;
+}
+
+main{
+flex:1;
+}
+
+/* INTRO SECTION */
+.intro{
+max-width:900px;
+margin:auto;
+text-align:center;
+padding:100px 20px 70px;
+}
+
+.intro h1{
+color:#7a4a2a;
+font-size:40px;
+margin-bottom:20px;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+}
+
+.intro p{
+color:black;
+font-size:18px;
+line-height:1.8;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+}
+
+/* PACKAGES GRID */
+.packages-section{
+max-width:1200px;
+margin:auto;
+padding:60px 20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:40px;
+}
+
+/* PACKAGE CARD */
+.package-card{
+background:white;
+padding:30px 25px;
+border-radius:20px;
+border:3px solid #7a4a2a;
+animation:glow 3s infinite alternate;
+opacity:0;
+transform:translateY(50px);
+transition:.8s cubic-bezier(.22,.61,.36,1);
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+position:relative;
+overflow:hidden;
+}
+
+/* GLOW ANIMATION */
+@keyframes glow{
+from{box-shadow:0 0 5px #7a4a2a;}
+to{box-shadow:0 0 25px #7a4a2a;}
+}
+
+/* BOUNCE ANIMATION */
+@keyframes bounce-in{
+0%{opacity:0; transform:translateY(50px);}
+60%{opacity:1; transform:translateY(-10px);}
+80%{transform:translateY(5px);}
+100%{transform:translateY(0);}
+}
+
+/* PACKAGE CARD H2 */
+.package-card h2{
+color:#7a4a2a;
+margin-bottom:12px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+/* PACKAGE PRICE */
+.package-card h3{
+color:#7a4a2a;
+margin-top:8px;
+margin-bottom:12px;
+font-weight:600;
+}
+
+/* TEXT */
+.package-card p{
+color:black;
+line-height:1.6;
+margin-bottom:10px;
+font-weight:500;
+}
+
+/* LIST ITEMS WITH ICON */
+.package-card ul, .package-card ol{
+padding-left:25px;
+margin-bottom:15px;
+}
+
+.package-card li{
+margin-bottom:8px;
+position:relative;
+padding-left:25px;
+}
+
+.package-card li i{
+position:absolute;
+left:0;
+color:#7a4a2a;
+}
+
+/* BUTTON */
+.footer-button{
+text-align:center;
+padding:60px 20px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 45px;
+background:#7a4a2a;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+transition:.4s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #7a4a2a;
+}
+
+/* SHOW ANIMATION */
+.show{
+opacity:1 !important;
+transform:translateY(0) !important;
+animation:bounce-in 0.8s;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+.intro h1{font-size:32px;}
+.intro p{font-size:16px;}
+.package-card{padding:25px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<!-- INTRO -->
+<section class="intro">
+<h1>Social Media Management Packages</h1>
+<p>We offer flexible packages designed to support different levels of brand growth and content production, with professional styling and content presentation.</p>
+</section>
+
+<!-- PACKAGES GRID -->
+<section class="packages-section">
+
+<!-- PACKAGE 1 -->
+<div class="package-card">
+<h2><i class="fa-solid fa-leaf"></i> Package 1 Basic Presence</h2>
+<h3>Price: 30,000 ETB / Month</h3>
+<p>Includes:</p>
+<ul>
+<li><i class="fa-solid fa-video"></i> 3 Videos per week</li>
+<li><i class="fa-solid fa-camera"></i> Professional content production</li>
+<li><i class="fa-solid fa-user-slash"></i> No models used</li>
+<li><i class="fa-solid fa-burger"></i> Focus on food visuals and product presentation</li>
+</ul>
+<p>Ideal for:</p>
+<ul>
+<li><i class="fa-solid fa-check"></i> Maintaining an active presence</li>
+<li><i class="fa-solid fa-check"></i> Building consistent content flow</li>
+</ul>
+</div>
+
+<!-- PACKAGE 2 -->
+<div class="package-card">
+<h2><i class="fa-solid fa-chart-line"></i> Package 2 Standard Growth</h2>
+<h3>Price: 50,000 ETB / Month</h3>
+<p>Includes:</p>
+<ul>
+<li><i class="fa-solid fa-video"></i> 3 Videos per week</li>
+<li><i class="fa-solid fa-image"></i> 2 Graphics per week</li>
+<li><i class="fa-solid fa-user"></i> Regular models featured in videos</li>
+<li><i class="fa-solid fa-bowl-food"></i> Lifestyle-focused food presentation</li>
+</ul>
+<p>Ideal for:</p>
+<ul>
+<li><i class="fa-solid fa-check"></i> Increasing engagement</li>
+<li><i class="fa-solid fa-check"></i> Creating more relatable content</li>
+</ul>
+</div>
+
+<!-- PACKAGE 3 -->
+<div class="package-card">
+<h2><i class="fa-solid fa-crown"></i> Package 3 Premium Brand Expansion</h2>
+<h3>Price: 80,000 ETB / Month</h3>
+<p>Includes:</p>
+<ul>
+<li><i class="fa-solid fa-video"></i> 3 Videos per week</li>
+<li><i class="fa-solid fa-image"></i> 2 Graphics per week</li>
+<li><i class="fa-solid fa-user-tie"></i> Professional Instagram models</li>
+<li><i class="fa-solid fa-handshake"></i> Collaboration outreach with:</li>
+<ol>
+<li>Gyms</li>
+<li>Fitness communities</li>
+<li>Health-related businesses</li>
+</ol>
+</ul>
+<p>Ideal for:</p>
+<ul>
+<li><i class="fa-solid fa-check"></i> Strong brand positioning</li>
+<li><i class="fa-solid fa-check"></i> Expanding into wellness communities</li>
+<li><i class="fa-solid fa-check"></i> Faster audience growth</li>
+</ul>
+</div>
+
+</section>
+
+</main>
+
+<!-- BOTTOM BUTTON -->
+<div class="footer-button">
+<a href="./last.html" class="btn">Next</a>
+</div>
+
+<script>
+/* SELECT ELEMENTS */
+const elements = document.querySelectorAll(
+'.intro h1, .intro p, .package-card'
+);
+
+/* STAGGER ANIMATION */
+document.querySelectorAll('.package-card').forEach((el,i)=>{
+el.style.transitionDelay = (i * 0.15) + "s";
+});
+
+/* INTERSECTION OBSERVER */
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}else{
+entry.target.classList.remove("show");
+}
+});
+},{
+threshold:0.25
+});
+
+elements.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>

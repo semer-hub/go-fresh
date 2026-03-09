@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+:root {
+  --accent: #8B5E3C;
+  --bg: #ffffff;
+  --text: #111111;
+  --card: #fafafa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+  text-align: center;
+  padding: 70px 20px 30px;
+  max-width: 700px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.header h2 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.header p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* ================= TIMELINE ================= */
+
+.timeline-section {
+  position: relative;
+  width: 80%;
+  max-width: 850px;
+  margin: 40px auto 80px;
+  padding: 25px 0;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  width: 44%;
+  padding: 15px;
+  margin: 25px 0;
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+
+.timeline-item.left {
+  left: 0;
+  transform: translateX(-50px);
+}
+
+.timeline-item.right {
+  left: 56%;
+  transform: translateX(50px);
+}
+
+.timeline-item.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ✅ BORDER ONLY HERE */
+.timeline-content {
+  background: var(--card);
+  padding: 14px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  transition: 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateY(-4px);
+}
+
+.timeline-content h3 {
+  margin: 8px 0 5px;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.timeline-content p {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* Compact Portrait Video (NO BORDER HERE) */
+.video-wrapper {
+  width: 100%;
+  aspect-ratio: 9/14;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================= ANCHOR BUTTON ================= */
+
+.btn-brown {
+  display: inline-block;
+  padding: 12px 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--accent);
+  text-decoration: none;
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  letter-spacing: 0.5px;
+}
+
+/* Hover Lift */
+.btn-brown:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(139, 94, 60, 0.35);
+}
+
+/* Click Press Effect */
+.btn-brown:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(139, 94, 60, 0.2);
+}
+
+/* Shine Animation */
+.btn-brown::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.1) 0%,
+    rgba(255,255,255,0.6) 50%,
+    rgba(255,255,255,0.1) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.6s;
+}
+
+.btn-brown:hover::before {
+  left: 130%;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  .timeline-section {
+    width: 92%;
+  }
+
+  .timeline-line {
+    left: 18px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    padding-left: 45px;
+    transform: translateX(-30px);
+  }
+
+  .timeline-item.show {
+    transform: translateX(0);
+  }
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="header">
+  <h1>Our Works</h1>
+  <h2>HAMER CREATIVE SOLN PLC Portfolio & Experience</h2>
+  <p>
+    At HAMER CREATIVE SOLN PLC, we specialize in strategic 
+    social media management, professional content production,
+     and brand growth systems tailored for hospitality and service 
+     based businesses.
+    </p>
+
+    <p>
+        Below is an overview of our work approach and capabilities:
+    </p>
+</section>
+
+<section class="timeline-section">
+  <div class="timeline-line"></div>
+
+  <div class="timeline-item left">
+    <div class="timeline-content">
+      <div class="video-wrapper">
+        <video controls>
+          <source src="./videos/cinematic exclsuive.mp4">
+        </video>
+      </div>
+      <h3> Minimalistic / Clean Aesthetic</h3>
+      <p></p>
+    </div>
+  </div>
+
+  <div class="timeline-item right">
+    <div class="timeline-content">
+      <div class="video-wrapper">
+        <video controls>
+          <source src="./videos/viral video.mp4">
+        </video>
+      </div>
+      <h3>Dramatic</h3>
+      <p></p>
+    </div>
+  </div>
+
+  <div class="timeline-item left">
+    <div class="timeline-content">
+      <div class="video-wrapper">
+        <video controls>
+          <source src="./videos/blen sunshine promotional.mp4">
+        </video>
+      </div>
+      <h3>Educational / Informative</h3>
+      <p></p>
+    </div>
+  </div>
+
+  <div class="timeline-item right">
+    <div class="timeline-content">
+      <div class="video-wrapper">
+        <video controls>
+          <source src="./videos/blen sunshine dramatic.mp4">
+        </video>
+      </div>
+      <h3>Fast-Paced / Energetic</h3>
+      <p></p>
+    </div>
+  </div>
+
+   <div class="timeline-item left">
+    <div class="timeline-content">
+      <div class="video-wrapper">
+        <video controls>
+          <source src="./videos/gored event night.mp4">
+        </video>
+      </div>
+      <h3>Cinematic</h3>
+      <p></p>
+    </div>
+  </div>
+
+  <div class="timeline-item right">
+    <div class="timeline-content">
+      <div class="video-wrapper">
+        <video controls>
+          <source src="./videos/amnu tile.mp4">
+        </video>
+      </div>
+      <h3>Trend Based / Social Viral</h3>
+      <p></p>
+    </div>
+  </div>
+
+</section>
+
+<div style="text-align:center; margin:20px;">
+  <a href="./packages.html" class="btn-brown">Next</a>
+</div>
+
+<script>
+const items = document.querySelectorAll(".timeline-item");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      } else {
+        entry.target.classList.remove("show");
+      }
+    });
+  },
+  { threshold: 0.25 }
+);
+
+items.forEach((item) => observer.observe(item));
+</script>
+
+</body>
+</html>

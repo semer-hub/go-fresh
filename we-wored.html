@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Companies We Worked With</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+overflow-x:hidden;
+}
+
+main{
+flex:1;
+}
+
+/* INTRO */
+
+.intro{
+max-width:900px;
+margin:auto;
+text-align:center;
+padding:100px 20px 70px;
+}
+
+.intro h1{
+color:#7a4a2a;
+font-size:40px;
+margin-bottom:25px;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+}
+
+.intro p{
+color:black;
+font-size:18px;
+line-height:1.8;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+}
+
+/* CIRCLE SECTION */
+
+.circle-section{
+max-width:1100px;
+margin:auto;
+padding:40px 20px 100px;
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:40px;
+justify-items:center;
+}
+
+/* CIRCLE ITEM */
+
+.circle-item{
+text-align:center;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+}
+
+/* CIRCLE IMAGE */
+
+.circle{
+width:140px;
+height:140px;
+border-radius:50%;
+overflow:hidden;
+border:3px solid #7a4a2a;
+animation:glow 3s infinite alternate;
+margin-bottom:12px;
+}
+
+.circle img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* GLOW BORDER */
+
+@keyframes glow{
+
+from{
+box-shadow:0 0 5px #7a4a2a;
+}
+
+to{
+box-shadow:0 0 20px #7a4a2a;
+}
+
+}
+
+/* TITLE */
+
+.circle-item h3{
+color:#7a4a2a;
+font-size:18px;
+}
+
+/* BUTTON */
+
+.footer-button{
+text-align:center;
+padding:60px 20px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 45px;
+background:#7a4a2a;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+transition:.4s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #7a4a2a;
+}
+
+/* SHOW ANIMATION */
+
+.show{
+opacity:1 !important;
+transform:translateY(0) !important;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.circle{
+width:120px;
+height:120px;
+}
+
+.intro h1{
+font-size:32px;
+}
+
+.intro p{
+font-size:16px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+<h1>Companies We Have Previously Worked With</h1>
+
+<p style="margin: 40px 10px;">
+Over the past years, we have had the opportunity to collaborate
+ with several brands in the restaurant, hospitality, and lifestyle
+  industries, helping them strengthen their digital presence and
+   connect with their audiences through strategic content and 
+   social media management.
+</p>
+<hr>
+<p>
+Our team has successfully worked with brands such as Exclusive Restaurant
+ and Gored Gored Restaurant, where we focused on building engaging social
+  media campaigns, producing high quality visual content, and creating
+   storytelling that reflects each brand’s unique identity.
+</p>
+</section>
+
+
+
+<!-- CIRCLE IMAGE GRID -->
+
+<section class="circle-section">
+
+<div class="circle-item">
+<div class="circle">
+<img src="./images/exclsuive.jpg">
+</div>
+<h3>The Exclusive</h3>
+</div>
+
+<div class="circle-item">
+<div class="circle">
+<img src="./images/maika.jpg">
+</div>
+<h3>Maika Furniture</h3>
+</div>
+
+<div class="circle-item">
+<div class="circle">
+<img src="./images/gored greod.jpg">
+</div>
+<h3>Gored Gored </h3>
+</div>
+
+<div class="circle-item">
+<div class="circle">
+<img src="./images/sunshine.jpg">
+</div>
+<h3>Sunshine Laundry</h3>
+</div>
+
+<div class="circle-item">
+<div class="circle">
+<img src="./images/ChatGPT Image Feb 19, 2026, 03_04_16 AM.png">
+</div>
+<h3>Fresh Bite</h3>
+</div>
+
+<div class="circle-item">
+<div class="circle">
+<img src="./images/metro catering.jpg">
+</div>
+<h3>Metro Catering </h3>
+</div>
+
+<div class="circle-item">
+<div class="circle">
+<img src="./images/gulifa.jpg">
+</div>
+<h3>Gulifa Coffee</h3>
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- BOTTOM BUTTON -->
+
+<div class="footer-button">
+
+<a href="./portfolio.html" class="btn">Next</a>
+
+</div>
+
+
+
+<script>
+
+/* SELECT ELEMENTS */
+
+const elements = document.querySelectorAll(
+'.intro h1, .intro p, .circle-item'
+);
+
+/* STAGGER CIRCLE ANIMATION */
+
+document.querySelectorAll('.circle-item').forEach((el,i)=>{
+el.style.transitionDelay = (i * 0.12) + "s";
+});
+
+/* OBSERVER */
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}else{
+entry.target.classList.remove("show");
+}
+
+});
+
+},{
+threshold:0.25
+});
+
+elements.forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>

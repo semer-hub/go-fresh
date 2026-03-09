@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Target Audience</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+/* PAGE STRUCTURE */
+
+body{
+background:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+overflow-x:hidden;
+}
+
+main{
+flex:1;
+}
+
+/* INTRO */
+
+.intro{
+padding:100px 20px;
+max-width:850px;
+margin:auto;
+text-align:center;
+}
+
+.intro h1{
+font-size:42px;
+color:#7a4a2a;
+font-weight:800;
+margin-bottom:25px;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+}
+
+.intro p{
+font-size:18px;
+color:black;
+line-height:1.8;
+margin-bottom:18px;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+}
+
+/* TIMELINE */
+
+.timeline{
+position:relative;
+max-width:1100px;
+margin:auto;
+padding:80px 20px;
+}
+
+/* CENTER LINE */
+
+.timeline::before{
+content:"";
+position:absolute;
+top:0;
+left:50%;
+width:4px;
+height:100%;
+background:#7a4a2a;
+transform:translateX(-50%);
+}
+
+/* TIMELINE ITEMS */
+
+.timeline-item{
+position:relative;
+width:50%;
+padding:40px;
+opacity:0;
+transition:opacity .8s ease, transform .8s cubic-bezier(.22,.61,.36,1);
+}
+
+/* LEFT */
+
+.timeline-item.left{
+left:0;
+text-align:right;
+transform:translateX(-120px);
+}
+
+/* RIGHT */
+
+.timeline-item.right{
+left:50%;
+transform:translateX(120px);
+}
+
+/* SHOW */
+
+.timeline-item.show{
+opacity:1;
+transform:translateX(0);
+}
+
+/* CONTENT BOX */
+
+.timeline-content{
+background:white;
+padding:25px;
+border-radius:10px;
+border:2px solid #7a4a2a;
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+
+from{
+box-shadow:0 0 5px #7a4a2a;
+}
+
+to{
+box-shadow:0 0 20px #7a4a2a;
+}
+
+}
+
+/* CONNECTOR DOT */
+
+.timeline-item::after{
+content:"";
+position:absolute;
+top:50px;
+width:18px;
+height:18px;
+background:#7a4a2a;
+border-radius:50%;
+}
+
+.timeline-item.left::after{
+right:-9px;
+}
+
+.timeline-item.right::after{
+left:-9px;
+}
+
+/* TEXT */
+
+.timeline-content h2{
+color:#7a4a2a;
+margin-bottom:10px;
+}
+
+.timeline-content p{
+color:black;
+line-height:1.6;
+font-weight:500;
+}
+
+/* BUTTON AT PAGE BOTTOM */
+
+.footer-button{
+text-align:center;
+padding:40px 20px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 42px;
+background:#7a4a2a;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+transition:.4s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #7a4a2a;
+}
+
+/* SHOW */
+
+.show{
+opacity:1 !important;
+transform:translate(0,0) !important;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.timeline::before{
+left:20px;
+}
+
+.timeline-item{
+width:100%;
+padding-left:60px;
+padding-right:20px;
+text-align:left;
+}
+
+.timeline-item.left,
+.timeline-item.right{
+left:0;
+transform:translateX(-60px);
+}
+
+.timeline-item::after{
+left:11px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+<h1>Target Audience</h1>
+
+<p>
+Understanding the right audience is essential for creating 
+effective social media content. Based on the healthy food
+ concept of Go Fresh, the primary target audiences include:
+</p>
+
+
+
+</section>
+
+
+
+<!-- TIMELINE -->
+
+<section class="timeline">
+
+<div class="timeline-item left">
+<div class="timeline-content">
+<h2>Health Conscious Individuals</h2>
+<p>OPeople who actively focus on healthy eating, balanced nutrition, and wellness.</p>
+</div>
+</div>
+
+<div class="timeline-item right">
+<div class="timeline-content">
+<h2>Fitness Enthusiasts & Gym Members</h2>
+<p>Individuals who prioritize protein rich meals, balanced diets, and healthy lifestyle habits.</p>
+</div>
+</div>
+
+<div class="timeline-item left">
+<div class="timeline-content">
+<h2>Corporate Professionals</h2>
+<p>Office workers looking for clean, quick, and healthy meal options during lunch breaks or busy
+     schedules.</p>
+</div>
+</div>
+
+<div class="timeline-item right">
+<div class="timeline-content">
+<h2>Young Adults & Students</h2>
+<p>A growing segment that values healthy, trendy, and Instagram-worthy food experiences.</p>
+</div>
+</div>
+
+<div class="timeline-item left">
+<div class="timeline-content">
+<h2>Athletes & Active Lifestyle Communities</h2>
+<p>Runners, cyclists, gym trainers, and sports communities who need nutritious and energizing meals.</p>
+</div>
+</div>
+
+<div class="timeline-item right">
+<div class="timeline-content">
+<h2>Families Seeking Healthy Dining</h2>
+<p>Parents who prefer safe, clean, and healthy meals for their families.</p>
+</div>
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- BUTTON AT BOTTOM OF PAGE -->
+
+<div class="footer-button">
+<a href="./awarness.html" class="btn">Next</a>
+</div>
+
+
+
+<script>
+
+const elements = document.querySelectorAll(
+'.intro h1, .intro p, .timeline-item'
+);
+
+document.querySelectorAll('.timeline-item').forEach((el,i)=>{
+el.style.transitionDelay = (i * 0.15) + "s";
+});
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}else{
+entry.target.classList.remove("show");
+}
+
+});
+
+},{
+threshold:0.25
+});
+
+elements.forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
